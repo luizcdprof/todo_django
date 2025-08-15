@@ -1,0 +1,23 @@
+<html>
+<head>
+    <title>To-Do List</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body>
+    <h2>To-Do List</h2>
+
+    <form 
+        hx-post="{% url 'add_task' %}" 
+        hx-target="#task-list" 
+        hx-swap="innerHTML"
+    >
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Nova tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <ul id="task-list">
+        {% include 'tasks/partials/task_list_items.html' %}
+    </ul>
+</body>
+</html>

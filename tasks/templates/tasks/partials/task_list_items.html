@@ -1,0 +1,29 @@
+{% for task in tasks %}
+    {% if  task.completed %}
+        <li style="text-decoration: line-through;">
+    {% else %}
+        <li>
+    {% endif %}
+        <span 
+            hx-get="{% url 'toggle_task' task.id %}" 
+            hx-target="#task-list" 
+            hx-swap="innerHTML" 
+            hx-trigger="click"
+            style="cursor:pointer;"
+        >
+            ✔
+        </span>
+        {{ task.title }}
+        <span 
+            hx-get="{% url 'delete_task' task.id %}" 
+            hx-target="#task-list" 
+            hx-swap="innerHTML" 
+            hx-trigger="click"
+            style="cursor:pointer; color:red;"
+        >
+            ✖
+        </span>
+    </li>
+{% empty %}
+    <li>Sem tarefas</li>
+{% endfor %}
